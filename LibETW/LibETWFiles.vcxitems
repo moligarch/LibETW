@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup Label="Globals">
+    <MSBuildAllProjects Condition="'$(MSBuildVersion)' == '' Or '$(MSBuildVersion)' &lt; '16.0'">$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <ItemsProjectGuid>{aee3dc7f-7091-46f9-8299-abff4bab7507}</ItemsProjectGuid>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);$(MSBuildThisFileDirectory)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ProjectCapability Include="SourceItemsFromImports" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="$(MSBuildThisFileDirectory)include\libetw\consumer.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)include\libetw\controller.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)include\libetw\types.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\common\internal_logging.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\common\memory_arena.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\consumer\consumer_internal.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)src\controller\controller_internal.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\consumer\consumer_ctx.c" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\consumer\processing_loop.c" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\controller\provider_mgr.c" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\controller\session_mgr.c" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)src\tdh\tdh_ptr_access.c" />
+  </ItemGroup>
+</Project>
