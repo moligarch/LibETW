@@ -1,0 +1,63 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36616.10
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "LibETWFiles", "LibETW\LibETWFiles.vcxitems", "{AEE3DC7F-7091-46F9-8299-ABFF4BAB7507}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ETWDynamicLinkLib", "ETWDynamicLinkLib\ETWDynamicLinkLib.vcxproj", "{58312804-11E6-4652-8C85-042A34ECDAE5}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ETWStaticLib", "ETWStaticLib\ETWStaticLib.vcxproj", "{881BA93A-826D-4945-8062-69478BB4284D}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TestConsumer", "TestConsumer\TestConsumer.vcxproj", "{0CBA334D-155F-4C17-9653-CC38AC295664}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		README.md = README.md
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{58312804-11E6-4652-8C85-042A34ECDAE5}.Debug|x64.ActiveCfg = Debug|x64
+		{58312804-11E6-4652-8C85-042A34ECDAE5}.Debug|x64.Build.0 = Debug|x64
+		{58312804-11E6-4652-8C85-042A34ECDAE5}.Debug|x86.ActiveCfg = Debug|Win32
+		{58312804-11E6-4652-8C85-042A34ECDAE5}.Debug|x86.Build.0 = Debug|Win32
+		{58312804-11E6-4652-8C85-042A34ECDAE5}.Release|x64.ActiveCfg = Release|x64
+		{58312804-11E6-4652-8C85-042A34ECDAE5}.Release|x64.Build.0 = Release|x64
+		{58312804-11E6-4652-8C85-042A34ECDAE5}.Release|x86.ActiveCfg = Release|Win32
+		{58312804-11E6-4652-8C85-042A34ECDAE5}.Release|x86.Build.0 = Release|Win32
+		{881BA93A-826D-4945-8062-69478BB4284D}.Debug|x64.ActiveCfg = Debug|x64
+		{881BA93A-826D-4945-8062-69478BB4284D}.Debug|x64.Build.0 = Debug|x64
+		{881BA93A-826D-4945-8062-69478BB4284D}.Debug|x86.ActiveCfg = Debug|Win32
+		{881BA93A-826D-4945-8062-69478BB4284D}.Debug|x86.Build.0 = Debug|Win32
+		{881BA93A-826D-4945-8062-69478BB4284D}.Release|x64.ActiveCfg = Release|x64
+		{881BA93A-826D-4945-8062-69478BB4284D}.Release|x64.Build.0 = Release|x64
+		{881BA93A-826D-4945-8062-69478BB4284D}.Release|x86.ActiveCfg = Release|Win32
+		{881BA93A-826D-4945-8062-69478BB4284D}.Release|x86.Build.0 = Release|Win32
+		{0CBA334D-155F-4C17-9653-CC38AC295664}.Debug|x64.ActiveCfg = Debug|x64
+		{0CBA334D-155F-4C17-9653-CC38AC295664}.Debug|x64.Build.0 = Debug|x64
+		{0CBA334D-155F-4C17-9653-CC38AC295664}.Debug|x86.ActiveCfg = Debug|Win32
+		{0CBA334D-155F-4C17-9653-CC38AC295664}.Debug|x86.Build.0 = Debug|Win32
+		{0CBA334D-155F-4C17-9653-CC38AC295664}.Release|x64.ActiveCfg = Release|x64
+		{0CBA334D-155F-4C17-9653-CC38AC295664}.Release|x64.Build.0 = Release|x64
+		{0CBA334D-155F-4C17-9653-CC38AC295664}.Release|x86.ActiveCfg = Release|Win32
+		{0CBA334D-155F-4C17-9653-CC38AC295664}.Release|x86.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {AB52EAD7-37EA-4B8C-85CF-275642B8EF85}
+	EndGlobalSection
+	GlobalSection(SharedMSBuildProjectFiles) = preSolution
+		LibETW\LibETWFiles.vcxitems*{58312804-11e6-4652-8c85-042a34ecdae5}*SharedItemsImports = 4
+		LibETW\LibETWFiles.vcxitems*{881ba93a-826d-4945-8062-69478bb4284d}*SharedItemsImports = 4
+		LibETW\LibETWFiles.vcxitems*{aee3dc7f-7091-46f9-8299-abff4bab7507}*SharedItemsImports = 9
+	EndGlobalSection
+EndGlobal
