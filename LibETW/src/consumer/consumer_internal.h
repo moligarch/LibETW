@@ -38,6 +38,10 @@ extern "C" {
 
     } EtwConsumerState;
 
+    // Internal function to reset the thread-local TDH arena
+    // Defined in tdh_ptr_access.c, called by processing_loop.c
+    void _EtwTdhResetArena(void);
+
 #ifdef __cplusplus
 }
 #endif

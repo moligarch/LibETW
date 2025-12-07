@@ -9,11 +9,13 @@
 #include "../../include/libetw/consumer.h"
 #include "../../include/libetw/types.h"
 #include "../common/internal_logging.h"
+#include "../common/memory_arena.h"
 
 #include <limits.h>
 #include <tdh.h>
 #include <windows.h>
 #include <malloc.h>
+#include <sal.h>
 
 #pragma comment(lib, "tdh.lib")
 
@@ -33,6 +35,25 @@ typedef struct _TDH_CACHE_ENTRY {
 
 // Thread-Local cache to avoid locking in the hot path
 static __declspec(thread) TDH_CACHE_ENTRY g_TdhCache = { 0 };
+
+// --- ARENA IMPLEMENTATION ---
+
+// 64KB per thread for transient string/data parsing
+#define ARENA_SIZE 65536 
+static __declspec(thread) BYTE g_ArenaStorage[ARENA_SIZE];
+static __declspec(thread) MemoryArena g_Arena = { 0 };
+static __declspec(thread) BOOL g_ArenaInitialized = FALSE;
+
+// Called by processing_loop.c before every event callback
+void _EtwTdhResetArena(void) {
+    if (!g_ArenaInitialized) {
+        ArenaInit(&g_Arena, g_ArenaStorage, ARENA_SIZE);
+        g_ArenaInitialized = TRUE;
+    }
+    else {
+        ArenaReset(&g_Arena);
+    }
+}
 
 // Thread-Local scratch buffer for string/property extraction
 // 32KB is usually sufficient for even large command lines.
@@ -193,6 +214,12 @@ ETW_API ETW_RESULT ETW_CALL EtwEventReadString(
     PEVENT_RECORD pRecord = (PEVENT_RECORD)hEvent;
     if (!pRecord || !ppString) return ETW_E_INVALID_HANDLE;
 
+    // Ensure Arena is initialized (in case Reset wasn't called yet)
+    if (!g_ArenaInitialized) {
+        ArenaInit(&g_Arena, g_ArenaStorage, ARENA_SIZE);
+        g_ArenaInitialized = TRUE;
+    }
+
     PTRACE_EVENT_INFO pInfo = _GetEventInfo(pRecord);
     if (!pInfo) return ETW_E_INTERNAL_ERROR;
 
@@ -207,16 +234,17 @@ ETW_API ETW_RESULT ETW_CALL EtwEventReadString(
     ULONG status = TdhGetPropertySize(pRecord, 0, NULL, 1, &descriptor, &propertySize);
     if (status != ERROR_SUCCESS) return HRESULT_FROM_WIN32(status);
 
-    if (propertySize > SCRATCH_BUFFER_SIZE) {
-        return ETW_E_INSUFFICIENT_BUFFER; // String too large for internal scratch
+    // 2. Allocate from Arena (Linear, Zero Overhead)
+    void* pBuffer = ArenaAlloc(&g_Arena, propertySize);
+    if (!pBuffer) {
+        return ETW_E_INSUFFICIENT_BUFFER; // Arena Full
     }
 
-    // 2. Fetch into thread-local scratch buffer
-    status = TdhGetProperty(pRecord, 0, NULL, 1, &descriptor, propertySize, g_ScratchBuffer);
+    // 3. Fetch into Arena Memory
+    status = TdhGetProperty(pRecord, 0, NULL, 1, &descriptor, propertySize, (PBYTE)pBuffer);
     if (status != ERROR_SUCCESS) return HRESULT_FROM_WIN32(status);
 
-    // 3. Return pointer to scratch buffer
-    *ppString = (LPCWSTR)g_ScratchBuffer;
+    *ppString = (LPCWSTR)pBuffer;
 
     if (pLengthBytes) {
         *pLengthBytes = propertySize;
