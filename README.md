@@ -18,7 +18,7 @@ The solution is organized to separate the public API from the internal implement
 * **LibETWFiles (Shared Items):** Contains the core source code and internal logic.
 * **ETWStaticLib:** Wrapper project to build a static library (`.lib`).
 * **ETWDynamicLinkLib:** Wrapper project to build a dynamic library (`.dll`).
-* **TestConsumer:** A sample console application demonstrating usage.
+* **`Example/TestConsumer*`:** A sample console applications demonstrating usage of both static and dynamic linking.
 
 ## Building
 
