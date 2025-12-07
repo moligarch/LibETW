@@ -1,5 +1,5 @@
 /*
- * TestConsumer.c
+ * TestConsumerStatic.c
  * Purpose: Verifies LibETW functionality by monitoring Process Start/Exit events.
  * * REQUIREMENTS:
  * 1. Run as ADMINISTRATOR.
@@ -9,12 +9,12 @@
 
 #include <windows.h>
 #include <stdio.h>
-#include <process.h> // for _beginthreadex
+#include <process.h>
 
  // Adjust these include paths to match your solution structure
-#include "../LibETW/include/libetw/types.h"
-#include "../LibETW/include/libetw/controller.h"
-#include "../LibETW/include/libetw/consumer.h"
+#include "../../LibETW/include/libetw/types.h"
+#include "../../LibETW/include/libetw/controller.h"
+#include "../../LibETW/include/libetw/consumer.h"
 
 // Microsoft-Windows-Kernel-Process GUID
 // {22FB2CD6-0E7B-422B-A0C7-2FAD1FD0E716}

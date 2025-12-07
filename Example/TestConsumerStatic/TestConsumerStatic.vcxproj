@@ -21,8 +21,8 @@
   <PropertyGroup Label="Globals">
     <VCProjectVersion>17.0</VCProjectVersion>
     <Keyword>Win32Proj</Keyword>
-    <ProjectGuid>{0cba334d-155f-4c17-9653-cc38ac295664}</ProjectGuid>
-    <RootNamespace>TestConsumer</RootNamespace>
+    <ProjectGuid>{0f7b3b15-c6de-4861-b08c-ac64a7490093}</ProjectGuid>
+    <RootNamespace>TestConsumerStatic</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -123,12 +123,12 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ProjectReference Include="..\ETWStaticLib\ETWStaticLib.vcxproj">
+    <ProjectReference Include="..\..\ETWStaticLib\ETWStaticLib.vcxproj">
       <Project>{881ba93a-826d-4945-8062-69478bb4284d}</Project>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.c" />
+    <ClCompile Include="TestConsumerStatic.c" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
