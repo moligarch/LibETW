@@ -9,12 +9,11 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ETWDynamicLinkLib", "ETWDyn
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ETWStaticLib", "ETWStaticLib\ETWStaticLib.vcxproj", "{881BA93A-826D-4945-8062-69478BB4284D}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TestConsumer", "TestConsumer\TestConsumer.vcxproj", "{0CBA334D-155F-4C17-9653-CC38AC295664}"
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Example", "Example", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
-	ProjectSection(SolutionItems) = preProject
-		README.md = README.md
-	EndProjectSection
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TestConsumerDll", "Example\TestConsumerDll\TestConsumerDll.vcxproj", "{66ECC381-9505-4037-96A1-7F49E3642D86}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "TestConsumerStatic", "Example\TestConsumerStatic\TestConsumerStatic.vcxproj", "{0F7B3B15-C6DE-4861-B08C-AC64A7490093}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -40,17 +39,29 @@ Global
 		{881BA93A-826D-4945-8062-69478BB4284D}.Release|x64.Build.0 = Release|x64
 		{881BA93A-826D-4945-8062-69478BB4284D}.Release|x86.ActiveCfg = Release|Win32
 		{881BA93A-826D-4945-8062-69478BB4284D}.Release|x86.Build.0 = Release|Win32
-		{0CBA334D-155F-4C17-9653-CC38AC295664}.Debug|x64.ActiveCfg = Debug|x64
-		{0CBA334D-155F-4C17-9653-CC38AC295664}.Debug|x64.Build.0 = Debug|x64
-		{0CBA334D-155F-4C17-9653-CC38AC295664}.Debug|x86.ActiveCfg = Debug|Win32
-		{0CBA334D-155F-4C17-9653-CC38AC295664}.Debug|x86.Build.0 = Debug|Win32
-		{0CBA334D-155F-4C17-9653-CC38AC295664}.Release|x64.ActiveCfg = Release|x64
-		{0CBA334D-155F-4C17-9653-CC38AC295664}.Release|x64.Build.0 = Release|x64
-		{0CBA334D-155F-4C17-9653-CC38AC295664}.Release|x86.ActiveCfg = Release|Win32
-		{0CBA334D-155F-4C17-9653-CC38AC295664}.Release|x86.Build.0 = Release|Win32
+		{66ECC381-9505-4037-96A1-7F49E3642D86}.Debug|x64.ActiveCfg = Debug|x64
+		{66ECC381-9505-4037-96A1-7F49E3642D86}.Debug|x64.Build.0 = Debug|x64
+		{66ECC381-9505-4037-96A1-7F49E3642D86}.Debug|x86.ActiveCfg = Debug|Win32
+		{66ECC381-9505-4037-96A1-7F49E3642D86}.Debug|x86.Build.0 = Debug|Win32
+		{66ECC381-9505-4037-96A1-7F49E3642D86}.Release|x64.ActiveCfg = Release|x64
+		{66ECC381-9505-4037-96A1-7F49E3642D86}.Release|x64.Build.0 = Release|x64
+		{66ECC381-9505-4037-96A1-7F49E3642D86}.Release|x86.ActiveCfg = Release|Win32
+		{66ECC381-9505-4037-96A1-7F49E3642D86}.Release|x86.Build.0 = Release|Win32
+		{0F7B3B15-C6DE-4861-B08C-AC64A7490093}.Debug|x64.ActiveCfg = Debug|x64
+		{0F7B3B15-C6DE-4861-B08C-AC64A7490093}.Debug|x64.Build.0 = Debug|x64
+		{0F7B3B15-C6DE-4861-B08C-AC64A7490093}.Debug|x86.ActiveCfg = Debug|Win32
+		{0F7B3B15-C6DE-4861-B08C-AC64A7490093}.Debug|x86.Build.0 = Debug|Win32
+		{0F7B3B15-C6DE-4861-B08C-AC64A7490093}.Release|x64.ActiveCfg = Release|x64
+		{0F7B3B15-C6DE-4861-B08C-AC64A7490093}.Release|x64.Build.0 = Release|x64
+		{0F7B3B15-C6DE-4861-B08C-AC64A7490093}.Release|x86.ActiveCfg = Release|Win32
+		{0F7B3B15-C6DE-4861-B08C-AC64A7490093}.Release|x86.Build.0 = Release|Win32
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{66ECC381-9505-4037-96A1-7F49E3642D86} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{0F7B3B15-C6DE-4861-B08C-AC64A7490093} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {AB52EAD7-37EA-4B8C-85CF-275642B8EF85}
